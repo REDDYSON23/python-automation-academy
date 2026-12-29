@@ -464,5 +464,11 @@ const RESOURCES=[
 ['LeetCode','https://leetcode.com/','Practice Python fundamentals, hash maps, strings and arrays.','Practice']
 ].map(([title,url,description,category])=>({title,url,description,category}));
 const DAY_TASKS=['Trace variables; run input validation with edge cases.','Filter and count records; practice sets and dictionaries.','Write small pure functions and error handling.','Parse a CSV and export a JSON summary.','Clean duplicates and audit rejected records.','Generate portable, safe output files.','Read a simulated HTTP response; identify methods and codes.','Configure a dummy API token safely with environment variables.','Simulate retries, timeout and rate-limit handling.','Build and run a Flask health route locally.','Create and validate a task endpoint.','Design a webhook with duplicate protection.','Insert and query tasks with bound parameters.','Write join and aggregation queries.','Demonstrate rollback on a duplicate constraint.','Draw a trigger-condition-action workflow.','Convert UTC to IST and plan a safe schedule.','Add structured logging and a recovery runbook.','Write and run tests for your automation.','Reproduce a real bug and write a regression test.','Review a security checklist and fix risks.','Create a Git branch and a reviewable commit.','Practice shell commands and create a virtual environment.','Write deployment and smoke-test steps.','Design a structured extraction prompt and validation.','Draw a Make/n8n-style workflow with an error path.','Evaluate outputs against a small labeled dataset.','Write a remote task scope and async status update.','Practice a portfolio explanation and mock coding round.','Take a mock interview and prepare two targeted applications.'];
-const DATA={modules:MODULES,interviews:INTERVIEWS,labs:LABS,projects:PROJECTS,resources:RESOURCES,days:DAY_TASKS};
+const expansion = typeof module !== 'undefined' ? require('./advanced.js') : ACADEMY_EXPANSION;
+MODULES.push(...expansion.modules);
+INTERVIEWS.push(...expansion.interviews);
+PROJECTS.push(...expansion.projects);
+RESOURCES.push(...expansion.resources);
+DAY_TASKS.push(...expansion.modules.flatMap(m=>m.lessons.map(l=>l.task)));
+const DATA={modules:MODULES,interviews:INTERVIEWS,labs:LABS,projects:PROJECTS,resources:RESOURCES,days:DAY_TASKS,programs:expansion.programs,skillGroups:expansion.skillGroups};
 if(typeof module!=='undefined')module.exports=DATA;
