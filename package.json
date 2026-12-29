@@ -1,0 +1,11 @@
+{
+  "name": "python-automation-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote-first junior Python automation learning academy",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.cjs",
+    "start": "python3 -m http.server 8000 --directory public"
+  }
+}

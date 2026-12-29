@@ -1,0 +1,15 @@
+const test=require('node:test');const assert=require('node:assert/strict');const vm=require('node:vm');const fs=require('node:fs');const path=require('node:path');
+const src=f=>fs.readFileSync(path.join(__dirname,'../public',f),'utf8');
+// DOM-independent render smoke tests; not a browser interaction test.
+function harness(){
+ const elements=new Map();const storage=new Map();
+ function element(){return {innerHTML:'',textContent:'',style:{},value:'',dataset:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){},focus(){}}}
+ const context=vm.createContext({console,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},location:{hash:'#dashboard'},document:{querySelector(s){if(!elements.has(s))elements.set(s,element());return elements.get(s)},addEventListener(){}},window:{addEventListener(){},scrollTo(){}},setTimeout,clearTimeout,setInterval,clearInterval,Date,Math,URL,Blob,confirm:()=>true});
+ vm.runInContext(src('curriculum.js')+'\n'+src('app.js'),context);
+ const evalIn=s=>vm.runInContext(s,context);
+ const page=hash=>{context.location.hash=hash;evalIn('render()');return elements.get('#content').innerHTML};
+ return {evalIn,page,storage};
+}
+test('Every page and lesson renders without runtime exception',()=>{const h=harness();for(const [hash,expected] of [['#dashboard','Master Python'],['#learn','Skill tracks'],['#roadmap','30-day roadmap'],['#practice','Practice lab'],['#interview','42 original'],['#interview/mock','Timed mock interview'],['#projects','Portfolio projects'],['#project/report','Daily reporting automation'],['#remote','Remote job toolkit'],['#resources','Resource library']])assert.ok(h.page(hash).includes(expected),hash);const ids=h.evalIn('lessons.map(x=>[x.m.id,x.i,x.l.title])');for(const [id,i,title] of ids){const html=h.page('#lesson/'+id+'/'+i);assert.ok(html.includes('LESSON '));assert.ok(html.includes('KNOWLEDGE CHECK'));assert.ok(html.includes('Visual walkthrough'));assert.ok(html.includes('Hands-on challenge'))}});
+test('Progress and quiz state render after saving; import sanitizes untrusted data',()=>{const h=harness();h.evalIn('state.done=["python-0"];state.quiz["python-0"]=1;state.notes["python-0"]="hello <script>";save()');assert.match(h.page('#lesson/python/0'),/Correct!/);assert.match(h.page('#lesson/python/0'),/hello &lt;script&gt;/);assert.match(h.page('#dashboard'),/1\/30/);const saved=JSON.parse(h.storage.get('automate-academy-v1'));assert.deepEqual(saved.done,['python-0']);assert.equal(h.evalIn('cleanState({done:["python-0","python-0","fake"],days:["33","0"],quiz:{"python-0":9}}).done.length'),1);assert.equal(h.evalIn('safeUrl("javascript:alert(1)")'),'')});
+test('Every lab, project and interview resource has non-empty render',()=>{const h=harness();for(const id of h.evalIn('labs.map(x=>x.id)')){h.evalIn('labId='+JSON.stringify(id));assert.match(h.page('#practice'),/Acceptance criteria/)}for(const id of h.evalIn('projects.map(x=>x.id)'))assert.match(h.page('#project/'+id),/Implementation checklist/);assert.equal((h.page('#interview').match(/class="interview-card"/g)||[]).length,42)});

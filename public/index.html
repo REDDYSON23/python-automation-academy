@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1020">
+<meta name="description" content="A practical, interactive learning academy for junior Python automation developers.">
+<title>Automate Academy · Python Automation Developer</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./curriculum.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mobile"><a href="#dashboard" class="brand"><span class="logo">A<span>↗</span></span> Automate<span class="brand-accent">.</span></a><button id="menu" class="icon-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button></header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#dashboard"><span class="logo">A<span>↗</span></span><span>Automate<span class="brand-accent">.</span><small>ACADEMY</small></span></a>
+<div class="role"><span class="dot"></span> JUNIOR PYTHON AUTOMATION</div>
+<nav id="nav" aria-label="Learning navigation"></nav>
+<div class="side-bottom"><div class="side-progress"><div class="mini-title">YOUR LEARNING <span id="sidePercent">0%</span></div><div class="progress"><i id="sideBar"></i></div><small id="sideCount">0 lessons completed</small></div><button class="side-action" data-action="export">↓ Export progress</button><button class="side-action" data-action="import">↑ Import progress</button><input hidden type="file" id="importFile" accept=".json,application/json"></div>
+</aside>
+<main id="main" tabindex="-1">
+<div class="topbar"><div class="breadcrumb" id="breadcrumb">Workspace / Overview</div><button class="search-trigger" data-action="search"><span>⌕</span> Search lessons <kbd>Ctrl K</kbd></button></div>
+<div id="content" aria-live="polite"></div>
+<footer><span>Automate Academy</span><span>Built for flexible, remote-first careers · Progress stored on this device</span></footer>
+</main>
+</div>
+<dialog id="searchDialog"><form method="dialog" class="dialog-head"><strong>Search the academy</strong><button aria-label="Close">×</button></form><input id="searchInput" placeholder="Search Python, API, interview..." autocomplete="off"><div id="searchResults"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
